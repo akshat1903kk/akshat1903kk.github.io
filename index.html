@@ -3,342 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akshat - Software Developer & DevOps Enthusiast</title>
-    
-    <!-- SEO Meta Tags (Already Optimized) -->
-    <meta name="description" content="Akshat's personal portfolio. Self-driven developer focused on Full-Stack solutions using React, TypeScript, Python (FastAPI), and DevOps tools like Docker and Linux.">
+    <title>Akshat — Software Developer & Systems Enthusiast</title>
+
+    <meta name="description" content="Akshat's personal portfolio. B.Tech CS Core student and developer focused on full-stack web, systems programming, and DevOps.">
     <meta name="author" content="Akshat">
-    <meta property="og:title" content="Akshat - Software Developer & DevOps Enthusiast">
-    <meta property="og:description" content="Akshat's personal portfolio. Showcasing projects built with React, Python, and Docker, and academic milestones.">
+    <meta property="og:title" content="Akshat — Software Developer & Systems Enthusiast">
+    <meta property="og:description" content="B.Tech CS Core student building full-stack and systems projects with React, Python, Docker, and Linux.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://akshat1903kk.github.io">
-    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- 1. Load Tailwind CSS (Critical for first paint) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- 2. PERFORMANCE FIX: Asynchronously load Google Fonts & add display=swap -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-    
-    <!-- 3. Tailwind Configuration -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'blue-400': '#60a5fa', 
-                        'gray-950': '#0d1117', 
-                        'gray-900-blur': 'rgba(22, 27, 34, 0.7)', 
-                        'gray-border': 'rgba(139, 148, 158, 0.2)', 
+                        paper: '#f6f4ef',
+                        surface: '#efece5',
+                        ink: '#18181b',
+                        muted: '#57534e',
+                        subtle: '#a8a29e',
+                        line: '#ddd8ce',
+                        accent: '#b45309',
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    keyframes: {
-                        spin: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
-                        fadeInUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-                        blobFloat: {
-                            '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
-                            '25%': { transform: 'translate(20px, -30px) scale(1.1)' },
-                            '50%': { transform: 'translate(0, 40px) scale(0.9)' },
-                            '75%': { transform: 'translate(-30px, -20px) scale(1.05)' },
-                        },
-                        // NEW: Bounce animation for scroll arrow
-                        bounce: {
-                            '0%, 100%': { transform: 'translateY(-25%)', animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)' },
-                            '50%': { transform: 'translateY(0)', animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)' },
-                        }
-                    },
-                    animation: {
-                        spin: 'spin 1s linear infinite',
-                        fadeInUp: 'fadeInUp 0.6s ease-out forwards',
-                        blobFloat: 'blobFloat 15s ease-in-out infinite',
-                        bounce: 'bounce 1.5s infinite', // NEW: Added bounce
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                 },
             },
         };
     </script>
+
     <style>
-        body { background-color: #0d1117; color: #e6edf3; }
-        body { padding-top: 100px; }
-        .glass-panel {
-            background-color: rgba(22, 27, 34, 0.7); 
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(139, 148, 158, 0.2); 
-            border-radius: 16px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        body {
+            background-color: #f6f4ef;
+            color: #18181b;
         }
-        .glass-capsule {
-            background-color: rgba(22, 27, 34, 0.7);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(139, 148, 158, 0.2);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        ::selection {
+            background-color: #fde68a;
+            color: #18181b;
         }
         a:focus-visible, button:focus-visible {
-            outline: 2px solid #60a5fa; 
+            outline: 2px solid #b45309;
             outline-offset: 3px;
-            border-radius: 4px;
+            border-radius: 2px;
         }
-        #mobile-menu { transition: transform 0.3s ease-in-out; }
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        #mobile-menu {
+            transition: transform 0.25s ease;
         }
-        .animate-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        ::-webkit-scrollbar { width: 0px; background: transparent; }
     </style>
 </head>
-<body class="bg-gray-950 text-gray-100 font-sans antialiased overflow-x-hidden">
+<body class="bg-paper text-ink font-sans antialiased">
 
-    <!-- Glass Capsule Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4">
-        <div class="glass-capsule rounded-full px-6 py-3 hidden md:flex items-center space-x-6">
-            <a href="#home" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Home</a>
-            <a href="#about" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">About</a>
-            <a href="#highlight" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Highlight</a>
-            <a href="#projects" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Projects</a>
-            <a href="#skills" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Skills</a>
-            <a href="#academics" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Academics</a>
-            <a href="#contact" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Contact</a>
-        </div>
-        <!-- Mobile Header -->
-        <div class="md:hidden w-full px-6 py-4 flex justify-between items-center fixed top-0 left-0 right-0 z-40 bg-gray-950/80 backdrop-blur-md">
-            <a href="#home" class="text-2xl font-bold text-white hover:text-blue-400 transition-colors duration-300" aria-label="Akshat's Portfolio Home">
-                Akshat
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="font-mono text-sm font-medium tracking-tight text-ink hover:text-accent transition-colors">
+                akshat.dev
             </a>
-            <button id="mobile-menu-button" class="p-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-700 focus:outline-none transition-all duration-300" aria-label="Open navigation menu">
-                <span class="sr-only">Open main menu</span>
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+
+            <nav class="hidden md:flex items-center space-x-7 text-sm text-muted">
+                <a href="#about" class="hover:text-ink transition-colors">About</a>
+                <a href="#highlight" class="hover:text-ink transition-colors">Highlight</a>
+                <a href="#projects" class="hover:text-ink transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-ink transition-colors">Stack</a>
+                <a href="#academics" class="hover:text-ink transition-colors">Academics</a>
+                <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+            </nav>
+
+            <button id="mobile-menu-button" class="md:hidden p-2 -mr-2 text-muted hover:text-ink" aria-label="Open navigation menu">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
             </button>
         </div>
     </header>
 
-    <!-- Mobile Nav Panel (Glass UI) -->
-    <div id="mobile-menu" class="md:hidden fixed top-0 left-0 w-3/4 h-full glass-panel shadow-lg p-6 transform -translate-x-full" style="z-index: 100; border-radius: 0 16px 16px 0;">
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="md:hidden fixed top-0 right-0 w-64 h-full bg-paper border-l border-line p-6 transform translate-x-full z-50">
         <div class="flex justify-between items-center mb-8">
-            <a href="#home" class="text-2xl font-bold text-white">Akshat</a>
-            <button id="mobile-menu-close-button" class="p-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-700 transition-all duration-300" aria-label="Close navigation menu">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <span class="font-mono text-sm text-muted">Navigation</span>
+            <button id="mobile-menu-close-button" class="p-1 text-muted hover:text-ink" aria-label="Close navigation menu">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
-        <nav class="flex flex-col space-y-4">
-            <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400 hover:bg-gray-700/50 transition-all duration-300">Home</a>
-            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400 hover:bg-gray-700/50 transition-all duration-300">About</a>
-            <a href="#highlight" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400 hover:bg-gray-700/50 transition-all duration-300">Highlight</a>
-            <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400 hover:bg-gray-700/50 transition-all duration-300">Projects</a>
-            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400 hover:bg-gray-700/50 transition-all duration-300">Skills</a>
-            <a href="#academics" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400 hover:bg-gray-700/50 transition-all duration-300">Academics</a>
-            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-blue-400 hover:bg-gray-700/50 transition-all duration-300">Contact</a>
+        <nav class="flex flex-col space-y-4 text-base text-muted">
+            <a href="#about" class="mobile-nav-link hover:text-ink">About</a>
+            <a href="#highlight" class="mobile-nav-link hover:text-ink">Highlight</a>
+            <a href="#projects" class="mobile-nav-link hover:text-ink">Projects</a>
+            <a href="#skills" class="mobile-nav-link hover:text-ink">Stack</a>
+            <a href="#academics" class="mobile-nav-link hover:text-ink">Academics</a>
+            <a href="#contact" class="mobile-nav-link hover:text-ink">Contact</a>
         </nav>
     </div>
-    <div id="overlay" class="md:hidden fixed inset-0 bg-black/50 z-40 hidden"></div>
+    <div id="overlay" class="md:hidden fixed inset-0 bg-ink/20 z-40 hidden"></div>
 
     <!-- Main Content -->
-    <main class="container mx-auto px-6 py-12">
+    <main class="max-w-4xl mx-auto px-6">
 
-        <!-- Hero Section -->
-        <!-- FIX: Changed to responsive min-height -->
-        <section id="home" class="min-h-[60vh] md:min-h-[70vh] flex flex-col justify-center relative overflow-hidden">
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-full opacity-10 blur-3xl animate-blobFloat -z-10"></div>
-            
-            <div class="max-w-3xl z-10 pt-16"> <!-- Added pt-16 to push content down from nav -->
-                <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-4">
-                    Hi, I'm <span class="text-blue-400">Akshat</span>.
-                </h1>
-                <p class="text-2xl md:text-3xl font-medium text-gray-300 mb-8">
-                    I build modern solutions for the web.
-                </p>
-                <p class="text-lg text-gray-400 mb-10">
-                    I’m a self-driven developer and DevOps enthusiast, currently preparing for my engineering entrance exams while building hands-on, real-world projects.
-                </p>
-                <a href="#contact" class="bg-blue-600 text-white font-medium py-3 px-8 rounded-lg text-lg hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/30">
-                    Get in Touch
+        <!-- Hero -->
+        <section id="home" class="pt-20 pb-20 md:pt-28 md:pb-24 border-b border-line">
+            <p class="font-mono text-xs uppercase tracking-widest text-accent mb-5">
+                Varanasi, IN &middot; B.Tech CS Core
+            </p>
+            <h1 class="font-serif text-4xl md:text-6xl font-normal tracking-tight text-ink leading-[1.12] mb-6 max-w-2xl">
+                Hi, I’m Akshat. I build web software and tinker with Linux systems.
+            </h1>
+            <p class="text-base md:text-lg text-muted leading-relaxed max-w-xl mb-9">
+                Self-driven developer and B.Tech Computer Science student. I care about clean backend architecture, practical DevOps workflows, and shipping things that actually run.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 text-sm">
+                <a href="#projects" class="bg-ink text-paper px-5 py-2.5 rounded font-medium hover:bg-accent transition-colors">
+                    See my work
                 </a>
-            </div>
-
-            <!-- NEW: Animated Scroll Down Arrow -->
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10">
-                <a href="#about" aria-label="Scroll down to about section" class="text-gray-400 hover:text-blue-400 transition-colors duration-300">
-                    <svg class="w-8 h-8 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                    </svg>
+                <a href="#contact" class="border border-line px-5 py-2.5 rounded text-ink hover:border-ink transition-colors">
+                    Get in touch
                 </a>
             </div>
         </section>
 
-        <!-- About Me Section -->
-        <section id="about" class="py-16 md:py-24 animate-on-scroll">
-            <h2 class="text-4xl font-bold text-center text-white mb-4">About Me</h2>
-            <div class="w-20 h-1 bg-blue-400 mx-auto mb-12 rounded"></div>
-
-            <div class="max-w-4xl mx-auto glass-panel p-8 md:p-12">
-                <p class="text-lg text-gray-300 leading-relaxed">
-                    Hello! I'm Akshat, a 20-year-old developer based in Varanasi, India. I have a deep passion for building intuitive user interfaces and designing scalable cloud architectures.
-                    <br><br>
-                    My journey in tech began during my school days when I built my first web app. Since then, I've been honing my skills in Python, JavaScript, and DevOps practices, always eager to learn new technologies and solve challenging problems.
-                    <br><br>
-                    When I'm not coding, you can find me exploring new technologies, reading documentation, or contributing to open-source projects.
+        <!-- About -->
+        <section id="about" class="py-16 md:py-20 border-b border-line grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-4">
+                <h2 class="font-mono text-xs uppercase tracking-widest text-muted">01 / About</h2>
+            </div>
+            <div class="md:col-span-8 space-y-4 text-base text-muted leading-relaxed">
+                <p>
+                    I’m Akshat, a 20-year-old developer from Varanasi, India, currently pursuing my B.Tech in Computer Science (Core).
+                </p>
+                <p>
+                    I got into programming during school by building small web apps, and over time moved deeper into Python, TypeScript, Linux administration, and containerized deployments.
+                </p>
+                <p>
+                    Outside of classes and coding, I spend my time reading technical docs, experimenting with systems tools, and contributing to open-source repositories.
                 </p>
             </div>
         </section>
 
-<section id="highlight" class="py-16 md:py-24 animate-on-scroll">
-  <h2 class="text-4xl font-bold text-center mb-8 text-white">Highlight of the Month</h2>
-  <div id="highlight-container" class="max-w-3xl mx-auto bg-[#0d1117]/70 border border-gray-700 rounded-2xl p-8 shadow-xl backdrop-blur-md">
-    <div class="text-center text-gray-300" id="highlight-content">
-      Fetching highlight of the month...
-    </div>
-  </div>
-</section>
-        <!-- Dynamic Projects Section -->
-        <section id="projects" class="py-16 md:py-24 animate-on-scroll min-h-[300px]">
-            <h2 class="text-4xl font-bold text-center text-white mb-4">My Recent Projects</h2>
-            <div class="w-20 h-1 bg-blue-400 mx-auto mb-12 rounded"></div>
-
-            <div id="projects-container" class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div id="loading-spinner" class="col-span-1 md:col-span-2 lg:col-span-3 flex justify-center items-center h-40">
-                    <div class="w-12 h-12 border-4 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
-                    <p class="ml-4 text-lg text-gray-300">Fetching my latest projects...</p>
-                </div>
-                <div id="error-message" class="col-span-1 md:col-span-2 lg:col-span-3 text-center text-red-400 text-lg hidden"></div>
+        <!-- Highlight of the Month -->
+        <section id="highlight" class="py-16 md:py-20 border-b border-line grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-4">
+                <h2 class="font-mono text-xs uppercase tracking-widest text-muted">02 / Latest Activity</h2>
+                <p class="text-xs text-subtle mt-2">Most recently updated repo on GitHub.</p>
             </div>
-        </section>
-
-        <!-- Tech Skills Section -->
-        <section id="skills" class="py-16 md:py-24 animate-on-scroll">
-            <h2 class="text-4xl font-bold text-center text-white mb-4">My Tech Stack</h2>
-            <div class="w-20 h-1 bg-blue-400 mx-auto mb-12 rounded"></div>
-
-            <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-                
-                <!-- Skill: React -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#61DAFB] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="React"><path d="M12.001 2.002c-5.522 0-9.999 4.477-9.999 9.999s4.477 9.999 9.999 9.999 9.999-4.477 9.999-9.999-4.477-9.999-9.999-9.999zm0 18.001c-4.411 0-8-3.589-8-8 0-4.411 3.589-8 8-8s8 3.589 8 8c0 4.411-3.589 8-8 8zm-3.09-8.579c.123-.19.33-.298.541-.298.212 0 .419.108.542.298l2.007 3.09 2.007-3.09c.123-.19.33-.298.542-.298.211 0 .418.108.541.298.123.19.167.424.113.64l-2.839 4.372c-.123.19-.33.298-.542.298-.211 0-.418-.108-.541-.298l-2.839-4.372c-.054-.216-.01-.45.113-.64zm6.181-1.423c-.123.19-.167.424-.113.64l2.839 4.372c.123.19.33.298.541.298.212 0 .419-.108.542-.298l2.839-4.372c.054-.216.01-.45-.113-.64-.123-.19-.33-.298-.541-.298-.212 0-.419.108-.542.298l-2.007 3.09-2.007-3.09c-.123-.19-.33-.298-.542-.298-.211 0-.418.108-.541.298zm-6.181 0c-.123.19-.33.298-.541-.298-.212 0-.419.108.542.298l-2.007 3.09-2.007-3.09c-.123-.19-.33-.298-.542-.298-.211 0-.418.108-.541.298-.123.19-.167.424-.113.64l2.839 4.372c.123.19.33.298.541.298.212 0 .419-.108.542-.298l2.839-4.372c.054-.216-.01-.45-.113-.64z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">React</h3>
-                </div>
-                <!-- Skill: TypeScript -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#3178C6] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="TypeScript"><path d="M1.5 0C.67 0 0 .67 0 1.5v21C0 23.33.67 24 1.5 24h21c.83 0 1.5-.67 1.5-1.5v-21C24 .67 23.33 0 22.5 0H1.5zM21 21H3V3h18v18zM10.15 14.88V9.1h-.03l-2.28 5.78H6.18l-2.3-5.78h-.03v5.78H2V7.54h3.69l1.8 4.68h.03l1.8-4.68h3.69v7.34h-1.84zM20.2 13.9c0 .7-.14 1.28-.42 1.76-.28.48-.68.85-1.18 1.11-.5.26-1.1.39-1.8.39-.7 0-1.3-.13-1.8-.39-.5-.26-.9-.63-1.18-1.11-.28-.48-.42-1.06-.42-1.76V9.92c0-.7.14-1.28.42-1.76.28-.48.68-.85 1.18-1.11.5-.26 1.1-.39 1.8-.39.7 0 1.3.13 1.8.39.5.26.9.63 1.18 1.11.28.48.42 1.06.42 1.76v3.98zm-1.82 0V9.92c0-.33-.06-.6-.18-.78-.12-.18-.3-.27-.55-.27-.25 0-.44.09-.55.27-.12.18-.18.45-.18.78v3.98c0 .33.06.6.18.78.12.18.3.27.55.27.25 0 .44-.09.55-.27.12-.18.18-.45.18-.78z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">TypeScript</h3>
-                </div>
-                <!-- Skill: Vite -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#646CFF] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="Vite"><path d="M12.012 0c-3.234 0-5.856 2.39-5.856 5.371v.24c0 2.65 1.868 4.887 4.314 5.29v.03c.31.05.626.07.942.07 3.233 0 5.855-2.39 5.855-5.371v-.24c0-2.65-1.868-4.887-4.313-5.29v-.03c-.31-.05-.626-.07-.942-.07zM17.8 7.64C16.89 9.38 14.63 10.6 12 10.6c-2.63 0-4.89-1.22-5.8-2.96-.91-1.74-.29-3.75 1.45-4.66 1.74-.91 3.75-.29 4.66 1.45.91 1.74.29 3.75-1.45 4.66m-1.55 3.39c-1.74-.91-3.75-.29-4.66 1.45-.91 1.74-.29 3.75 1.45 4.66 1.74.91 3.75.29 4.66-1.45.91-1.74.29-3.75-1.45-4.66m-1.2 5.69c-.91 1.74-3.17 2.96-5.8 2.96-2.63 0-4.89-1.22-5.8-2.96C.93 15.02.3 13 1.96 12.09c1.65-.91 3.61-.31 4.54 1.39v.01c.95 1.74 3.21 2.96 5.84 2.96 2.63 0 4.89-1.22 5.8-2.96.91-1.74.29-3.75-1.45-4.66-1.74-.91-3.75-.29-4.66 1.45v8.52c0 .54.44.98.98.98h.04c.54 0 .98-.44.98-.98v-3.76z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">Vite</h3>
-                </div>
-                <!-- Skill: Python -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="Python"><path d="M11.952 2.013c.09-.08.19-.15.29-.21.28-.18.59-.29.93-.29s.65.11.93.29c.1.06.2.13.29.21.28.24.5.54.65.88.1.22.18.46.23.7.07.31.1.63.1.95 0 .32-.03.64-.1.95-.05.24-.13.48-.23.7-.15.34-.37.64-.65.88-.09.08-.19.15-.29.21-.28.18-.59.29-.93.29s-.65-.11-.93-.29c-.1-.06-.2-.13-.29-.21-.28-.24-.5-.54-.65-.88-.1-.22-.18-.46-.23-.7-.07-.31-.1-.63-.1-.95 0-.32.03-.64.1-.95.05-.24.13.48.23.7.15-.34.37.64.65-.88zm.044 5.438c-.09.08-.19.15-.29.21-.28.18-.59.29-.93.29s-.65-.11-.93-.29c-.1-.06-.2-.13-.29-.21-.28-.24-.5-.54-.65-.88-.1-.22-.18-.46-.23-.7-.07-.31-.1-.63-.1-.95 0-.32.03-.64.1-.95.05-.24.13.48.23-.7.15-.34.37.64.65-.88l.01-.01c.09-.08.19-.15.29-.21.28-.18.59-.29.93-.29s.65.11.93.29c.1.06.2.13.29.21l.01.01c.28.24.5.54.65.88.1.22.18.46.23.7.07.31.1.63.1.95 0 .32-.03.64-.1.95-.05.24-.13.48-.23-.7-.15-.34-.37-.64-.65-.88zm.006 14.536c-.09-.08-.19-.15-.29-.21-.28-.18-.59.29-.93.29s-.65.11-.93.29c-.1.06-.2.13-.29.21-.28.24-.5-.54-.65.88-.1.22-.18.46-.23.7-.07.31-.1.63-.1.95 0 .32.03.64.1.95.05.24.13.48.23.7.15.34.37.64.65.88.09.08.19.15.29.21.28.18.59.29.93.29s.65-.11.93-.29c.1-.06.2-.13.29-.21.28-.24.5-.54.65-.88.1-.22.18-.46.23-.7.07-.31-.1.63-.1.95 0 .32-.03.64-.1.95-.05.24-.13.48-.23.7-.15.34-.37.64-.65.88zm0-5.438c-.09.08-.19.15-.29.21-.28.18-.59.29-.93.29s-.65-.11-.93-.29c-.1-.06-.2-.13-.29-.21-.28-.24-.5-.54-.65-.88-.1-.22-.18-.46-.23-.7-.07-.31-.1-.63-.1-.95 0-.32.03-.64.1-.95.05-.24.13.48.23-.7.15-.34.37.64.65-.88l.01-.01c.09-.08.19-.15.29-.21.28-.18.59-.29.93-.29s.65.11.93.29c.1.06.2.13.29.21l.01.01c.28.24.5.54.65.88.1.22.18.46.23.7.07.31.1.63.1.95 0 .32-.03.64-.1.95-.05.24-.13.48-.23-.7-.15-.34-.37-.64-.65-.88z" fill="#FFD43B"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">Python</h3>
-                </div>
-                <!-- Skill: FastAPI -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#009688] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="FastAPI"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 21.6c-5.302 0-9.6-4.298-9.6-9.6S6.698 2.4 12 2.4s9.6 4.298 9.6 9.6-4.298 9.6-9.6 9.6zM12.633 6.643l-4.138 6.948h3.38l-1.87 4.165 5.515-7.55h-3.38l.493-3.563z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">FastAPI</h3>
-                </div>
-                <!-- Skill: Docker -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#2496ED] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="Docker"><path d="M23.238 10.92c-.23-.68-.53-1.28-.88-1.78-.35-.5-.78-.9-1.28-1.18-.5-.28-1.07-.45-1.7-.5-1.25-.11-2.58 0-3.83.3C14.28 7.3 13.06 7 11.8 7c-1.2 0-2.33.25-3.38.75-.4.2-.78.43-1.15.7-.37.27-.7.58-.98.93-.28.35-.5.73-.68 1.15-.18.42-.3.85-.38 1.3-.08.45-.1.9-.1 1.35v.7c.02.45.08.9.15 1.35.07.45.18.88.32 1.3.14.42.3.83.5 1.23.2.4.43.78.7 1.13.27.35.58.68.93.98.35.3.73.55 1.13.75.4.2.8.35 1.2.45.4.1.8.15 1.2.15.4 0 .8 0 1.2-.05.4-.05.8-.13 1.2-.23.4-.1.78-.23 1.15-.4C17.7 20.7 19.3 20 21.1 18.78c.35-.23.68-.5.98-.8.3-.3.58-.63.8-.98.23-.35.43-.73.6-1.15.17-.42.3-.87.4-1.35.1-.48.13-.98.12-1.5v-.93c0-.5-.05-1-.15-1.48zM9.5 14.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm3 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm3 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm3 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm3 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">Docker</h3>
-                </div>
-                <!-- Skill: Git -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#F05032] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="Git"><path d="M23.951 10.537c-.63-3.13-2.25-5.91-4.59-8.08-2.34-2.17-5.26-3.41-8.36-3.41-3.1 0-5.99 1.24-8.33 3.41-2.34 2.17-3.96 4.95-4.59 8.08-.1.49.25.97.75.97h5.12c.41 0 .78-.26.92-.66.69-2 2.62-3.34 4.88-3.34s4.19 1.34 4.88 3.34c.14.4.51.66.92.66h5.12c.5 0 .85-.48.75-.97zm-11.95 1.46c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zm5-4.5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5-2.5-1.12-2.5-2.5zm-10 0c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5-2.5-1.12-2.5-2.5z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">Git</h3>
-                </div>
-                <!-- Skill: PostgreSQL -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#4169E1] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="PostgreSQL"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.632 18.002H6.368v-3.66h2.81v-1.83H6.368v-3.66h6.81v-1.83H6.368V3.36h11.265v3.662h-2.81v1.83h2.81v3.66h-2.81v1.83h2.81v3.66z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">PostgreSQL</h3>
-                </div>
-                <!-- Skill: SQLAlchemy -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-gray-400 mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="SQLAlchemy"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.8-11.3l.94 1.63 1.86-3.23 1.86 3.23.94-1.63L18 10.4V14h-2v-2.5l-1.14-2-1.14 2V14h-2v-3.6l3.14-5.43zM6 10.4l3.14-5.43L10.8 7.5V14h-2v-2.5l-1.14-2-1.14 2V14H6v-3.6z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">SQLAlchemy</h3>
-                </div>
-                <!-- Skill: JavaScript -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#F7DF1E] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="JavaScript"><path d="M0 0h24v24H0V0zm22.02 18.23c.12 1.12-.1 2.2-.5 3.12-.41.93-1.02 1.7-1.83 2.3-.82.6-1.8.9-2.92.9-.84 0-1.63-.16-2.36-.49-.73-.32-1.37-.77-1.9-1.35-.53-.58-.95-1.26-1.25-2.04-.3-.78-.45-1.62-.45-2.5 0-1.02.2-1.95.6-2.8.4-.85.93-1.55 1.6-2.1.67-.55 1.45-.9 2.35-1.05.9-.15 1.8-.1 2.7.15.9.25 1.7.7 2.3 1.35.6.65.9 1.45.9 2.4 0 .6-.07 1.1-.2 1.55-.13.45-.3.8-.5 1.05-.2.25-.4.4-.6.45-.2.05-.4-.05-.5-.2-.1-.15-.1-.35-.1-.6 0-.6-.17-1.1-.5-1.5-.33-.4-.8-.6-1.4-.6-.5 0-.95.1-1.35.3-.4.2-.75.45-1.05.8-.3.35-.5.75-.65 1.2-.15.45-.2.95-.2 1.5 0 .6.1 1.15.3 1.65.2.5.45.9.75 1.25.3.35.65.6 1.05.75.4.15.8.2 1.2.2.5 0 1-.1 1.45-.3s.8-.5 1.1-.9c.3-.4.4-.85.4-1.35 0-.2-.05-.4-.1-.6-.05-.2-.1-.3-.1-.3s0-.05.1-.05c.1 0 .2.05.2.1.05.1.1.2.1.3.1.2.1.4.1.6.05.3.04.6-.05.9zm-10.26-6.08c.12 1.12-.1 2.2-.5 3.12-.41.93-1.02 1.7-1.83 2.3-.82.6-1.8.9-2.92.9-.84 0-1.63-.16-2.36-.49-.73-.32-1.37-.77-1.9-1.35-.53-.58-.95-1.26-1.25-2.04-.3-.78-.45-1.62-.45-2.5 0-1.02.2-1.95.6-2.8.4-.85.93-1.55 1.6-2.1.67-.55 1.45-.9 2.35-1.05.9-.15 1.8-.1 2.7.15.9.25 1.7.7 2.3 1.35.6.65.9 1.45.9 2.4 0 .6-.07 1.1-.2 1.55-.13.45-.3.8-.5 1.05-.2.25-.4.4-.6.45-.2.05-.4-.05-.5-.2-.1-.15-.1-.35-.1-.6 0-.6-.17-1.1-.5-1.5-.33-.4-.8-.6-1.4-.6-.5 0-.95.1-1.35.3-.4.2-.75.45-1.05.8-.3.35-.5.75-.65 1.2-.15.45-.2.95-.2 1.5 0 .6.1 1.15.3 1.65.2.5.45.9.75 1.25.3.35.65.6 1.05.75.4.15.8.2 1.2.2.5 0 1-.1 1.45-.3s.8-.5 1.1-.9c.3-.4.4-.85.4-1.35 0-.2-.05-.4-.1-.6-.05-.2-.1-.3-.1-.3s0-.05.1-.05c.1 0 .2.05.2.1.05.1.1.2.1.3.1.2.1.4.1.6.05.3.04.6-.05.9z" fill="currentColor"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">JavaScript</h3>
-                </div>
-                <!-- Skill: Linux -->
-                <div class="glass-panel p-6 flex flex-col items-center text-center hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                    <svg class="w-16 h-16 text-[#FCC624] mb-4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="Linux"><path d="M4.14 9.21C2.38 10.22 1.43 11.75 1.43 13.5c0 3.2 3.43 5.8 7.64 5.8s7.64-2.6 7.64-5.8c0-1.75-.95-3.28-2.7-4.29l-4.93 8.54-4.94-8.54zm-.48 9.38C1.5 18.2 0 17.18 0 15.96c0-.9.9-1.68 2.18-2.18l1.48 2.56zm16.68 0l1.48-2.56c1.28.5 2.18 1.28 2.18 2.18 0 1.22-1.5 2.24-3.66 2.62zM12 0C6.2 0 1.64 3.73 1.64 8.57c0 2.2 1.2 4.2 3.1 5.43l5.05-8.74h4.42l5.05 8.74c1.9-1.23 3.1-3.23 3.1-5.43C22.36 3.73 17.8 0 12 0z"/></svg>
-                    <h3 class="text-xl font-semibold text-white mt-2">Linux</h3>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Academic Milestones Section -->
-        <section id="academics" class="py-16 md:py-24 animate-on-scroll">
-            <h2 class="text-4xl font-bold text-center text-white mb-4">Academic Milestones</h2>
-            <div class="w-20 h-1 bg-blue-400 mx-auto mb-12 rounded"></div>
-
-            <div class="max-w-4xl mx-auto">
-                <div class="relative border-l-2 border-blue-400 ml-6">
-                    
-                    <div class="mb-10 ml-10">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 bg-blue-400 rounded-full border-4 border-gray-950"></div>
-                        <time class="mb-1 text-sm font-normal leading-none text-blue-400">2024 - Present</time>
-                        <h3 class="text-xl font-semibold text-white mt-1">Self-Study & Preparation</h3>
-                        <p class="text-lg font-medium text-gray-300 mb-2">Focused Drop Period</p>
-                        <p class="text-gray-400">Currently dedicated to intensive preparation for JEE Mains. Simultaneously, I'm deepening my knowledge in software development and personal projects.</p>
-                    </div>
-                    
-                    <div class="mb-10 ml-10">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 bg-blue-400 rounded-full border-4 border-gray-950"></div>
-                        <time class="mb-1 text-sm font-normal leading-none text-blue-400">2024</time>
-                        <h3 class="text-xl font-semibold text-white mt-1">Senior School Certificate (Class 12th)</h3>
-                        <p class="text-lg font-medium text-gray-300 mb-2">CBSE Board - 73.2%</p>
-                        <p class="text-gray-400">Completed senior secondary education in the Science Stream, focusing on Physics, Chemistry, Maths (PCM), and Computer Science.</p>
-                    </div>
-
-                    <div class="mb-10 ml-10">
-                        <div class="absolute -left-3.5 mt-1.5 w-6 h-6 bg-blue-400 rounded-full border-4 border-gray-950"></div>
-                        <time class="mb-1 text-sm font-normal leading-none text-blue-400">2022</time>
-                        <h3 class="text-xl font-semibold text-white mt-1">Secondary School (Class 10th)</h3>
-                        <p class="text-lg font-medium text-gray-300 mb-2">CBSE Board - 79.2%</p>
-                        <p class="text-gray-400">Completed secondary education with a focus on core subjects including Maths, Science, Social Science, English, and Hindi.</p>
-                    </div>
-
+            <div class="md:col-span-8">
+                <div id="highlight-content" class="bg-surface border border-line rounded-md p-6">
+                    <p class="font-mono text-sm text-muted">Fetching latest repository...</p>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="py-16 md:py-24 animate-on-scroll">
-            <h2 class="text-4xl font-bold text-center text-white mb-4">Get In Touch</h2>
-            <div class="w-20 h-1 bg-blue-400 mx-auto mb-12 rounded"></div>
-
-            <div class="max-w-xl mx-auto text-center glass-panel p-8 md:p-12">
-                <p class="text-lg text-gray-300 mb-8">
-                    I'm always open to discussing new projects, creative ideas, or opportunities. Feel free to reach out!
-                </p>
-                <a href="mailto:akshatkushwaha019@gmail.com" class="inline-block bg-blue-600 text-white font-medium py-3 px-8 rounded-lg text-lg hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/30 mb-10">
-                    Say Hello
+        <!-- Projects -->
+        <section id="projects" class="py-16 md:py-20 border-b border-line">
+            <div class="flex items-baseline justify-between mb-10">
+                <h2 class="font-mono text-xs uppercase tracking-widest text-muted">03 / Recent Projects</h2>
+                <a href="https://github.com/akshat1903kk?tab=repositories" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent hover:underline">
+                    All repos &rarr;
                 </a>
+            </div>
 
-                <div class="flex justify-center space-x-8">
-                    <a href="https://github.com/akshat1903kk" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition-colors duration-300" aria-label="View Akshat's GitHub profile">
-                        <span class="sr-only">GitHub</span>
-                        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.546 1.379.202 2.398.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div id="loading-spinner" class="md:col-span-2 py-8 font-mono text-sm text-muted">
+                    Loading repositories from GitHub...
+                </div>
+                <div id="error-message" class="md:col-span-2 text-sm text-red-700 hidden"></div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section id="skills" class="py-16 md:py-20 border-b border-line grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-4">
+                <h2 class="font-mono text-xs uppercase tracking-widest text-muted">04 / Tech Stack</h2>
+                <p class="text-xs text-subtle mt-2">Tools I reach for regularly.</p>
+            </div>
+            <div class="md:col-span-8 space-y-6">
+                <div>
+                    <h3 class="text-xs font-mono text-subtle uppercase mb-2.5">Frontend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">React</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">TypeScript</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">JavaScript</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">Vite</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-mono text-subtle uppercase mb-2.5">Backend & Data</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">Python</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">FastAPI</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">PostgreSQL</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">SQLAlchemy</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-mono text-subtle uppercase mb-2.5">Systems & DevOps</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">Linux</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">Docker</span>
+                        <span class="px-3 py-1.5 text-sm bg-surface border border-line rounded">Git</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Milestones -->
+        <section id="academics" class="py-16 md:py-20 border-b border-line grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-4">
+                <h2 class="font-mono text-xs uppercase tracking-widest text-muted">05 / Academics</h2>
+            </div>
+            <div class="md:col-span-8 space-y-10">
+
+                <!-- Ongoing B.Tech -->
+                <article class="relative pl-6 border-l border-line">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent"></span>
+                    <time class="font-mono text-xs text-accent">2026 &mdash; Present</time>
+                    <h3 class="font-serif text-2xl text-ink mt-1">B.Tech in Computer Science (Core)</h3>
+                    <p class="text-sm font-medium text-ink/80 mt-0.5">Ongoing &middot; 1st Semester Completed</p>
+                    <p class="text-sm text-muted leading-relaxed mt-2">
+                        Currently pursuing my undergraduate degree in Computer Science Core. Just wrapped up my first semester, building a foundation in core CS fundamentals alongside hands-on systems and backend projects.
+                    </p>
+                </article>
+
+                <!-- Self-Study & Prep -->
+                <article class="relative pl-6 border-l border-line">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-line border border-muted"></span>
+                    <time class="font-mono text-xs text-muted">2024 &mdash; 2026</time>
+                    <h3 class="font-serif text-2xl text-ink mt-1">Self-Study &amp; Preparation</h3>
+                    <p class="text-sm font-medium text-ink/80 mt-0.5">Focused Drop Period</p>
+                    <p class="text-sm text-muted leading-relaxed mt-2">
+                        Dedicated to engineering entrance exam preparation while independently building full-stack applications, learning Linux server administration, and practicing DevOps workflows.
+                    </p>
+                </article>
+
+                <!-- Class 12 -->
+                <article class="relative pl-6 border-l border-line">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-line border border-muted"></span>
+                    <time class="font-mono text-xs text-muted">2024</time>
+                    <h3 class="font-serif text-2xl text-ink mt-1">Senior School Certificate (Class 12th)</h3>
+                    <p class="text-sm font-medium text-ink/80 mt-0.5">CBSE Board &middot; 73.2%</p>
+                    <p class="text-sm text-muted leading-relaxed mt-2">
+                        Completed senior secondary education in the Science stream, focusing on Physics, Chemistry, Mathematics (PCM), and Computer Science.
+                    </p>
+                </article>
+
+                <!-- Class 10 -->
+                <article class="relative pl-6 border-l border-line">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-line border border-muted"></span>
+                    <time class="font-mono text-xs text-muted">2022</time>
+                    <h3 class="font-serif text-2xl text-ink mt-1">Secondary School (Class 10th)</h3>
+                    <p class="text-sm font-medium text-ink/80 mt-0.5">CBSE Board &middot; 79.2%</p>
+                    <p class="text-sm text-muted leading-relaxed mt-2">
+                        Completed secondary education covering Mathematics, Science, Social Science, English, and Hindi.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-4">
+                <h2 class="font-mono text-xs uppercase tracking-widest text-muted">06 / Contact</h2>
+            </div>
+            <div class="md:col-span-8">
+                <h3 class="font-serif text-3xl text-ink mb-3">Let’s talk.</h3>
+                <p class="text-base text-muted leading-relaxed mb-8 max-w-lg">
+                    Always open to discussing interesting engineering problems, open-source work, or new opportunities.
+                </p>
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="mailto:akshatkushwaha019@gmail.com" class="bg-ink text-paper px-5 py-2.5 rounded text-sm font-medium hover:bg-accent transition-colors">
+                        akshatkushwaha019@gmail.com
                     </a>
-                    
-                    <a href="https://x.com/AkshatKush1903?t=hWuwaDCOWD7DllzX39s_eg&s=08" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition-colors duration-300" aria-label="View Akshat's X (Twitter) profile">
-                        <span class="sr-only">Twitter</span>
-                        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    <a href="https://github.com/akshat1903kk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-mono text-ink hover:text-accent transition-colors" aria-label="View Akshat's GitHub profile">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.546 1.379.202 2.398.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                        </svg>
+                        github.com/akshat1903kk
                     </a>
                 </div>
             </div>
@@ -347,29 +296,28 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-gray-border">
-        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
-            <p>&copy; 2025 Akshat. All rights reserved.</p>
+    <footer class="border-t border-line">
+        <div class="max-w-4xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-mono text-subtle">
+            <p>&copy; 2026 Akshat</p>
+            <p>Built with plain HTML, Tailwind &amp; GitHub API</p>
         </div>
     </footer>
 
-    <!-- Main Site JavaScript -->
     <script>
-        // --- Mobile Menu Toggle ---
+        // Mobile Menu
         const menuButton = document.getElementById('mobile-menu-button');
         const closeButton = document.getElementById('mobile-menu-close-button');
         const mobileMenu = document.getElementById('mobile-menu');
         const overlay = document.getElementById('overlay');
-        const navLinks = document.querySelectorAll('.mobile-nav-link');
 
         function openMenu() {
-            mobileMenu.classList.remove('-translate-x-full');
+            mobileMenu.classList.remove('translate-x-full');
             overlay.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
         function closeMenu() {
-            mobileMenu.classList.add('-translate-x-full');
+            mobileMenu.classList.add('translate-x-full');
             overlay.classList.add('hidden');
             document.body.style.overflow = '';
         }
@@ -378,122 +326,85 @@
         closeButton.addEventListener('click', closeMenu);
         overlay.addEventListener('click', closeMenu);
 
-        // --- Smooth Scroll Function ---
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault(); 
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-
-                if (targetElement) {
-                    const headerOffset = 100; // Height of body padding
-                    const elementPosition = targetElement.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-                if (this.classList.contains('mobile-nav-link')) {
-                    closeMenu();
-                }
-            });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
         });
 
-        // --- GitHub Repo Fetching (Recent Projects) ---
+        // Fetch Recent GitHub Repos
         async function fetchGitHubRepos() {
-            const username = 'akshat1903kk'; 
+            const username = 'akshat1903kk';
             const container = document.getElementById('projects-container');
             const loadingSpinner = document.getElementById('loading-spinner');
             const errorMessage = document.getElementById('error-message');
-            
-            loadingSpinner.classList.remove('hidden');
-            errorMessage.classList.add('hidden');
 
             try {
                 const response = await fetch(`https://api.github.com/users/${username}/repos?sort=pushed&per_page=4`);
                 if (!response.ok) throw new Error(`GitHub API error: ${response.statusText}`);
                 const repos = await response.json();
-                
+
                 loadingSpinner.classList.add('hidden');
                 if (repos.length === 0) {
-                    container.innerHTML = '<p class="text-center text-gray-400 col-span-1 md:col-span-2 lg:col-span-3">No public repositories found.</p>';
+                    container.innerHTML = '<p class="text-sm text-muted md:col-span-2">No public repositories found.</p>';
                     return;
                 }
 
-                container.innerHTML = ''; 
-                repos.forEach(repo => {
-                    const projectCard = `
-                        <div class="glass-panel p-6 flex flex-col justify-between hover:shadow-blue-400/20 hover:shadow-xl transition-shadow duration-300">
-                            <div>
-                                <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="block mb-2">
-                                    <h3 class="text-2xl font-semibold text-white hover:text-blue-400 transition-colors duration-300">${repo.name}</h3>
-                                </a>
-                                <p class="text-gray-400 mb-4">${repo.description || 'No description provided.'}</p>
-                            </div>
-                            <div class="flex items-center text-gray-500 text-sm mt-4">
-                                <span class="inline-flex items-center mr-4" aria-label="Star count">
-                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
-                                    ${repo.stargazers_count}
-                                </span>
-                                <span class="inline-flex items-center mr-4" aria-label="Fork count">
-                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                                    ${repo.forks_count}
-                                </span>
-                                ${repo.language ? `<span class="inline-flex items-center text-blue-400">${repo.language}</span>` : ''}
-                            </div>
+                container.innerHTML = repos.map(repo => `
+                    <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer"
+                       class="group block bg-surface border border-line rounded-md p-5 hover:border-ink transition-colors">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <h3 class="font-medium text-ink group-hover:text-accent transition-colors break-all">${repo.name}</h3>
+                            <span class="font-mono text-xs text-subtle shrink-0">&nearr;</span>
                         </div>
-                    `;
-                    container.innerHTML += projectCard;
-                });
-
+                        <p class="text-sm text-muted leading-relaxed mb-4">
+                            ${repo.description || 'No description provided.'}
+                        </p>
+                        <div class="flex items-center gap-4 font-mono text-xs text-subtle">
+                            ${repo.language ? `<span class="text-ink">${repo.language}</span>` : ''}
+                            <span>&#9733; ${repo.stargazers_count}</span>
+                            <span>Forks: ${repo.forks_count}</span>
+                        </div>
+                    </a>
+                `).join('');
             } catch (error) {
                 console.error('Error fetching GitHub repos:', error);
                 loadingSpinner.classList.add('hidden');
                 errorMessage.classList.remove('hidden');
-                errorMessage.textContent = 'Could not fetch GitHub projects. Please try again later.';
+                errorMessage.textContent = 'Could not fetch GitHub projects right now.';
             }
         }
-     //Highlights of the month 
-  document.addEventListener('DOMContentLoaded', async () => {
-    const container = document.getElementById('highlight-content');
-    try {
-      const response = await fetch('https://api.github.com/users/akshat1903kk/repos?sort=updated&per_page=1');
-      if (!response.ok) throw new Error('Network response was not ok');
-      const data = await response.json();
-      const repo = data[0];
-      container.innerHTML = `
-        <h3 class="text-2xl font-semibold text-white mb-2">${repo.name}</h3>
-        <p class="text-gray-400 mb-4">${repo.description || 'No description provided.'}</p>
-        <a href="${repo.html_url}" target="_blank" class="text-indigo-400 hover:text-indigo-300 underline">View on GitHub →</a>
-      `;
-    } catch (error) {
-      container.innerHTML = `
-        <p class="text-red-400">Could not fetch highlight of the month. Probably GitHub’s feeling moody again.</p>
-      `;
-      console.error('Highlight fetch failed:', error);
-    }
-  });
-        // --- Intersection Observer for Scroll Animations ---
+
+        // Fetch Latest Updated Repo for Highlight
+        async function fetchHighlightRepo() {
+            const container = document.getElementById('highlight-content');
+            try {
+                const response = await fetch('https://api.github.com/users/akshat1903kk/repos?sort=updated&per_page=1');
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+                const repo = data[0];
+                if (!repo) {
+                    container.innerHTML = '<p class="text-sm text-muted">No repositories found.</p>';
+                    return;
+                }
+                container.innerHTML = `
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-ink">${repo.name}</h3>
+                        ${repo.language ? `<span class="font-mono text-xs text-accent">${repo.language}</span>` : ''}
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed mb-4">${repo.description || 'No description provided.'}</p>
+                    <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-ink underline underline-offset-4 hover:text-accent transition-colors">
+                        View on GitHub &rarr;
+                    </a>
+                `;
+            } catch (error) {
+                console.error('Highlight fetch failed:', error);
+                container.innerHTML = '<p class="text-sm text-red-700">Could not fetch latest activity from GitHub.</p>';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            const scrollElements = document.querySelectorAll('.animate-on-scroll');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-            scrollElements.forEach(el => observer.observe(el));
-            
-            // --- Run GitHub fetches ---
             fetchGitHubRepos();
             fetchHighlightRepo();
         });
     </script>
 </body>
 </html>
-
-
